@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(.venv_pdf2zh/Scripts/pdf2zh_next.exe --version)",
+      "Edit(g:/VS Code/.claude/workspace/DocTranslator/**)",
+      "Edit(G:\\VS Code\\.claude\\workspace\\DocTranslator\\**)",
+      "Write(g:/VS Code/.claude/workspace/DocTranslator/**)",
+      "Write(G:\\VS Code\\.claude\\workspace\\DocTranslator\\**)",
+      "Bash(curl -s *)",
+      "Bash(curl -sL *)"
+    ],
+    "additionalDirectories": [
+      "g:\\VS Code\\.claude\\workspace\\DocTranslator\\tests"
+    ]
+  }
+}

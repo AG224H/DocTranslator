@@ -1,0 +1,20 @@
+# GUI
+PyQt6>=6.6.0
+
+# 文档处理
+PyMuPDF>=1.24.0
+python-docx>=1.1.0
+openpyxl>=3.1.0
+Pillow>=10.0.0
+
+# 翻译 API
+deepl>=1.17.0
+requests>=2.31.0
+
+# 数据与加密
+rapidfuzz>=3.6.0
+cryptography>=42.0.0
+
+# 打包
+pyinstaller>=6.5.0
+portalocker>=2.7.0

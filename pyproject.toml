@@ -1,0 +1,127 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "doctranslator"
+version = "2.6.0"
+description = "本地文档翻译桌面工具 — PDF / Word / Excel / 图片翻译"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DocTranslator Team" }]
+dependencies = [
+    "PyQt6>=6.6.0",
+    "PyMuPDF>=1.24.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "Pillow>=10.0.0",
+    "deepl>=1.17.0",
+    "requests>=2.31.0",
+    "rapidfuzz>=3.6.0",
+    "cryptography>=42.0.0",
+    "portalocker>=2.7.0",
+    "python-bidi>=0.4.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.3.0",
+    "black>=24.0",
+    "mypy>=1.8",
+]
+ocr = [
+    "paddlepaddle>=2.6.0",
+    "paddleocr>=2.7.0",
+]
+local = [
+    "llama-cpp-python>=0.2.56",
+]
+build = [
+    "pyinstaller>=6.5.0",
+]
+all = [
+    "doctranslator[dev,ocr,local,build]",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+exclude = '''
+/(
+    \.venv
+    |\.venv_pdf2zh
+    |Lib
+    |dist
+    |build
+    |\.git
+    |__pycache__
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [".venv", ".venv_pdf2zh", "Lib", "dist", "build", ".git", "__pycache__"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501",  # line-too-long (handled by formatter)
+    "B008",  # do-not-perform-function-calls-in-default-arguments
+    "SIM108", # use-ternary-operator (style preference)
+]
+isort.known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = false
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+exclude = ["venv/", "venv_pdf2zh/", "Lib/", "dist/", "build/", "tests/"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+    "slow: Slow running tests",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["*/tests/*", "*/__pycache__/*", "*/gui/*"]
+
+[tool.coverage.report]
+fail_under = 35
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]
